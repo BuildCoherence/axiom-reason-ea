@@ -1,17 +1,13 @@
 // Shared, framework-free force-directed layout for the profile graph.
 //
-// WHY this exists: the live hero (profile-graph.tsx) lays the graph out CLIENT-
-// side with `graphology` + ForceAtlas2 inside a Sigma/WebGL island, animating
-// the settle over requestAnimationFrame batches. The Open Graph card
-// (opengraph-image.tsx) must draw the SAME graph SERVER-side, where there is no
-// browser, no WebGL, and no animation — only Satori turning flat markup into a
-// PNG. The layout MATH (the deterministic seed, the FA2 settings, the per-batch
-// axiom pull, the iteration budget) is pure JS and runs fine in Node; only the
-// rAF batching + `sigma.refresh()` are browser-specific (they exist to animate
-// the settle on screen). Factoring the math here lets BOTH callers share one
-// source of truth so the card can't drift from what users actually see — the
-// live component imports the primitives and keeps its animation loop; the OG
-// route calls `computeProfileLayout()` and runs the same settle synchronously.
+// The live hero (profile-graph.tsx) lays the graph out CLIENT-side with
+// `graphology` + ForceAtlas2 inside a Sigma/WebGL island, animating the settle
+// over requestAnimationFrame batches. The layout MATH (the deterministic seed,
+// the FA2 settings, the per-batch axiom pull, the iteration budget) is pure JS
+// and runs fine in Node; only the rAF batching + `sigma.refresh()` are
+// browser-specific. The live component imports the primitives here and keeps
+// its animation loop; `computeProfileLayout()` runs the same settle
+// synchronously.
 //
 // Keep this file free of React, sigma, and the DOM so it stays Node-safe.
 
@@ -20,8 +16,7 @@ import forceAtlas2 from "graphology-layout-forceatlas2";
 
 import type { GraphSpec } from "./graph-model";
 
-// Deterministic seed so the layout (and the OG card it feeds) are stable across
-// reloads and identical between the client island and the server route.
+// Deterministic seed so the layout is stable across reloads.
 export function pseudo(n: number): number {
   const x = Math.sin(n * 12.9898) * 43758.5453;
   return x - Math.floor(x);
@@ -33,7 +28,7 @@ export function pseudo(n: number): number {
 // central while theorems splay outward. Both seed formulas are deterministic in
 // the node's index so the same data lays out the same way everywhere.
 export function axiomSeedPosition(i: number): { x: number; y: number } {
-  const r = 3 * Math.sqrt(pseudo(i * 3.1 + 5)); // fill a small disk, denser at centre
+  const r = 3 * Math.sqrt(pseudo(i * 3.1 + 5)); // uniform-area fill of a small disk
   const a = pseudo(i * 5.3 + 2) * 2 * Math.PI;
   return { x: Math.cos(a) * r, y: Math.sin(a) * r };
 }

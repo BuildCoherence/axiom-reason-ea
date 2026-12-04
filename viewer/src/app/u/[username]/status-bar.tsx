@@ -12,8 +12,7 @@ import styles from "@/components/lean-ui/workbench-status-bar.module.css";
 // Server Component; no client state.
 //
 // Shares the visual module (workbench-status-bar.module.css) with the file
-// route's StatusBar — see that module's leading comment for the workbench-
-// covering-marketing-footer rationale.
+// route's StatusBar — see that module's leading comment for the rationale.
 
 export interface ProfileStatusBarProps {
   /** The profile being viewed (canonical lowercase username). */
@@ -61,8 +60,8 @@ export function ProfileStatusBar({
       </div>
 
       <div className={styles.right}>
-        {/* Theme toggle — the workbench covers the marketing footer's
-         * toggle on this route, so the affordance lives here. */}
+        {/* Theme toggle — the site nav has no theme control, so the
+         * affordance lives here. */}
         <ThemeToggle />
 
         {/* Focus-mode toggle — the profile route binds no hotkeys, so

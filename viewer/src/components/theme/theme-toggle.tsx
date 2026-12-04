@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import type { ThemeMode } from "@/lib/theme/apply-theme";
 
 // Cycle order: system → dark → light → system. Matching coherencelabs.net's
-// marketing-site toggle (components/layout/ThemeToggle.tsx) — first click from
+// theme toggle — first click from
 // `system` goes to DARK, not light, so an OS-dark visitor toggling away from
 // `system` isn't flipped to the opposite of their OS. See design
 // § Decisions § "Three-state cycle button".

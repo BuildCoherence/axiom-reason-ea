@@ -59,7 +59,7 @@ var (
 	// unstaged changes to tracked files. The upgrade overwrites and
 	// commits template-managed paths, so a dirty tree risks losing
 	// unstaged edits and sweeping pre-staged work into the upgrade
-	// commit (coherence-f6cn.3.3). The user commits/stashes, or passes
+	// commit. The user commits/stashes, or passes
 	// --allow-dirty to proceed anyway.
 	ErrDirtyWorktree = errors.New("workspace has uncommitted changes")
 )
@@ -151,7 +151,7 @@ func RunWorkspaceUpgrade(ctx context.Context, opts WorkspaceOptions) (*Workspace
 	// template-managed paths with merged blobs and commits them, so an
 	// unstaged edit to such a path would be lost with no reflog to recover
 	// it, and a plain commit would sweep any pre-staged work into the
-	// upgrade commit. Requiring a clean tree closes both (coherence-f6cn.3.3);
+	// upgrade commit. Requiring a clean tree closes both;
 	// --allow-dirty is the escape hatch for a user who knows the risk.
 	if !opts.AllowDirty {
 		dirty, err := worktreeDirty(ctx, opts.RepoDir)
@@ -393,7 +393,7 @@ func RunWorkspaceUpgrade(ctx context.Context, opts WorkspaceOptions) (*Workspace
 	// staged again here nor swept into the upgrade commit. The clean-tree
 	// precondition (step 4b) already refuses a dirty tree by default; the
 	// pathspec is the belt-and-suspenders that keeps --allow-dirty runs
-	// honest too (coherence-f6cn.3.3). An empty touchedPaths slice means
+	// honest too. An empty touchedPaths slice means
 	// the merge produced no on-disk changes — skip the stage step.
 	if len(touchedPaths) > 0 {
 		addArgs := append([]string{"-C", opts.RepoDir, "add", "--"}, touchedPaths...)

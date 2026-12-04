@@ -558,8 +558,8 @@ export function CeFileBody({ fileId, hast, header, decls }: CeFileBodyProps) {
   //        Esc behaviour rides through.
   // `?` — open the keyboard-shortcuts help dialog.
   // `f` — toggle focus mode (see `use-focus-mode.ts`): hide the global
-  //        nav + marketing footer, let the workbench expand to fill the
-  //        tab. Hotkey-only — there's no visible affordance for it.
+  //        nav, let the workbench expand to fill the tab. The status
+  //        bar's `FocusModeButton` is the visible counterpart.
   //
   // react-hotkeys-hook v5's `enableOnFormTags` default is `false` — the hook
   // already ignores events that originate from inputs / textareas / selects /

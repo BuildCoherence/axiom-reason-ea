@@ -50,11 +50,11 @@ func TestNormalizedHashPermissiveUnbalanced(t *testing.T) {
 	_ = NormalizedHash([]byte("/- oops\n"))
 }
 
-// TestNormalizedHashCommentTokensInStringAreData is the regression for
-// coherence-f6cn.3.2: comment openers inside a Lean string literal must
-// be treated as data, not stripped. Two theorems whose only difference
-// is the text inside a string that happens to contain `--` must hash
-// APART, and adding an actual comment must still be invisible.
+// TestNormalizedHashCommentTokensInStringAreData: comment openers inside
+// a Lean string literal must be treated as data, not stripped. Two
+// theorems whose only difference is the text inside a string that happens
+// to contain `--` must hash APART, and adding an actual comment must still
+// be invisible.
 func TestNormalizedHashCommentTokensInStringAreData(t *testing.T) {
 	a := []byte(`def s := "a -- b"` + "\n")
 	b := []byte(`def s := "a -- c"` + "\n")
@@ -63,9 +63,9 @@ func TestNormalizedHashCommentTokensInStringAreData(t *testing.T) {
 	}
 }
 
-// TestNormalizedHashUnbalancedBlockOpenerInStringDoesNotSwallowFile is
-// the worst-case for coherence-f6cn.3.2: an unbalanced `/-` inside a
-// string must NOT open a block comment that eats the rest of the file.
+// TestNormalizedHashUnbalancedBlockOpenerInStringDoesNotSwallowFile: an
+// unbalanced `/-` inside a string must NOT open a block comment that eats
+// the rest of the file.
 // If it did, the trailing declaration would vanish from the hash and a
 // later edit to it would be silently invisible.
 func TestNormalizedHashUnbalancedBlockOpenerInStringDoesNotSwallowFile(t *testing.T) {

@@ -14,10 +14,9 @@ import styles from "@/components/lean-ui/workbench-status-bar.module.css";
 // premise count. Server Component; no client state.
 //
 // Shares the visual module (workbench-status-bar.module.css) with the file and
-// profile status bars — see that module's leading comment for the workbench-
-// covering-marketing-footer rationale. The theorem page adopts the same
-// workbench shell (see page.tsx), so it carries the same compact footer rather
-// than the marketing footer the shell covers.
+// profile status bars — see that module's leading comment for the rationale.
+// The theorem page adopts the same workbench shell (see page.tsx), so it
+// carries the same compact strip.
 
 export interface TheoremStatusBarProps {
   /** The theorem declaration's local name (e.g. `sam_is_inconsistent`). */
@@ -80,8 +79,8 @@ export function TheoremStatusBar({
       ) : null}
 
       <div className={styles.right}>
-        {/* Theme toggle — the workbench covers the marketing footer's toggle
-         * on this route, so the affordance lives here. */}
+        {/* Theme toggle — the site nav has no theme control, so the
+         * affordance lives here. */}
         <ThemeToggle />
 
         {/* Focus-mode toggle — the visible counterpart for restoring chrome a
@@ -89,8 +88,8 @@ export function TheoremStatusBar({
         <FocusModeButton />
 
         {/* Copyright + legal links — same anchor row the file and profile
-         * routes carry; `LEGAL_LINKS_LIST` is the marketing footer's source
-         * of truth so URLs/labels can't drift. */}
+         * routes carry; `LEGAL_LINKS_LIST` is their shared source of truth
+         * so URLs/labels can't drift. */}
         <span className={styles.copyright}>
           © {new Date().getFullYear()} Coherence Labs
         </span>

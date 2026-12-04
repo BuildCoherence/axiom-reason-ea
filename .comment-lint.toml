@@ -1,0 +1,19 @@
+[rules]
+broken-path = "error"
+line-number = "error"
+local-path = "error"
+hollow-doc = "warn"
+
+[[forbidden_patterns]]
+id = "review-round"
+pattern = '\b(?:review(?:er)?|polish|audit)\s+(?:pass|round)\b'
+case_insensitive = true
+message = "Review history belongs in the commit message or the pull request, not in code."
+
+# Hierarchical tracker ids: a prefix, a short id mixing letters and digits,
+# then dotted child numbers. Version strings such as `ubuntu-24.04` or
+# `node-v22.1` do not match.
+[[forbidden_patterns]]
+id = "tracker-id"
+pattern = '\b[a-z]+-(?:[a-z]+[0-9]+[a-z]|[0-9]+[a-z])[a-z0-9]*(?:\.[0-9]+)+\b'
+message = "Tracker ids belong in the commit message or the pull request, not in code."

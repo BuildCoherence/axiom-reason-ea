@@ -38,9 +38,8 @@ func (s *syncBuf) String() string {
 	return s.b.String()
 }
 
-// TestMain compiles a small "fake axm_transform" helper binary once and
-// drops its path in an env var so individual tests can point the library
-// at it via AXM_TRANSFORM_BIN.
+// TestMain lets the test binary stand in for `axm_transform`: re-run with
+// AXM_TRANSFORM_FAKE set, it plays the fake helper instead of running tests.
 func TestMain(m *testing.M) {
 	// Re-entry mode: when invoked with AXM_TRANSFORM_FAKE=<mode>, run the
 	// fake-transform logic instead of the test binary.

@@ -41,7 +41,7 @@
  *
  * `scripting` support is Chrome 120 / Firefox 113 / Safari 17. Older browsers
  * never match, so the poster stays on its animation — which is the same answer,
- * just 400ms later. */
+ * just after the reveal delay below. */
 
 /* KEEP IN LOCK STEP WITH `GRAPH_POSTER_DELAY_MS` in graph-arrival.ts, which is
  * the same budget expressed for the ARRIVAL's benefit (a visitor who saw the

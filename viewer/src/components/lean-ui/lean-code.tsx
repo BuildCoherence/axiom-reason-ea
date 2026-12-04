@@ -36,10 +36,10 @@ export { buildByteToCharMap } from "./lean-highlighter";
 // dual-theme markup, no per-mode `!important` swap rule in globals.css, and no
 // theme flash on first server-rendered paint.
 //
-// CSP — Shiki emits only inline `style="..."` attributes (allowed by the
-// existing `style-src 'self' 'unsafe-inline'` in src/middleware.ts) and NO
-// inline <script>. We inject the markup via dangerouslySetInnerHTML below; see
-// the comment at the injection site for why this is not an XSS vector.
+// CSP — Shiki emits only inline `style="..."` attributes (a host CSP needs
+// `style-src 'unsafe-inline'`) and NO inline <script>. We inject the markup
+// via dangerouslySetInnerHTML below; see the comment at the injection site
+// for why this is not an XSS vector.
 
 // Cross-request hast cache for `highlightSourceToHast`.
 // ----------------------------------------------------------------------------

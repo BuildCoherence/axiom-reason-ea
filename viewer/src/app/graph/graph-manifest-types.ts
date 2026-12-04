@@ -1,4 +1,4 @@
-// Mirrors the Go envelope in `axiom/api/internal/graphsnap/manifest.go`.
+// Mirrors the server's Go graph-snapshot manifest envelope.
 //
 // Permanently additive-compatible: fields are never removed or repurposed, and
 // an unknown field is normal and must never fail a read. The one break the API

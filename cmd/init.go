@@ -246,8 +246,7 @@ func runPrewarm(ctx context.Context, errW io.Writer, absDir string) error {
 			// `lake` is absent OR present-but-unusable (elan has no
 			// default toolchain). The wrapped error carries the specific
 			// reason; echo it verbatim so the user can pick between
-			// "install elan" and "elan default stable". Keep "Lake" + the
-			// installer URL — the e2e suite asserts on them.
+			// "install elan" and "elan default stable".
 			progress.Warnf(errW, "Lake pre-warm skipped — Lean toolchain not configured")
 			fmt.Fprintf(errW, "    %v\n", err)
 			fmt.Fprintf(errW,

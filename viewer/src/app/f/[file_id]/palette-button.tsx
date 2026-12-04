@@ -7,7 +7,7 @@ import styles from "@/components/lean-ui/workbench-status-bar.module.css";
 
 // Status-bar affordance that opens the same "Jump to declaration" command
 // palette the `/` hotkey opens (see `CommandPalette` mounted by
-// `axiom/web/src/components/lean-ui/ce-file-body.tsx`). The `/` hotkey is a
+// `src/components/lean-ui/ce-file-body.tsx`). The `/` hotkey is a
 // physical-keyboard affordance and a touch viewport has no `/` key, so the
 // mobile status bar surfaces this explicit icon button as the only path to
 // the palette. Desktop hides the button via CSS (`.paletteButton` defaults

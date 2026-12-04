@@ -922,10 +922,9 @@ func TestWriteFromGitObject_CreatesParentDirs(t *testing.T) {
 	}
 }
 
-// TestRunWorkspaceUpgrade_RefusesDirtyWorktree is the regression for
-// coherence-f6cn.3.3: an unstaged edit to a tracked, template-managed
-// path must abort the upgrade (default), and the edit must survive
-// untouched — the upgrade must not overwrite it.
+// TestRunWorkspaceUpgrade_RefusesDirtyWorktree: an unstaged edit to a
+// tracked, template-managed path must abort the upgrade (default), and the
+// edit must survive untouched — the upgrade must not overwrite it.
 func TestRunWorkspaceUpgrade_RefusesDirtyWorktree(t *testing.T) {
 	if _, err := exec.LookPath("git"); err != nil {
 		t.Skip("git not available on PATH; skipping integration test")
@@ -988,10 +987,9 @@ func TestRunWorkspaceUpgrade_AllowDirtyProceeds(t *testing.T) {
 	}
 }
 
-// TestRunWorkspaceUpgrade_PreStagedChangesStayOutOfCommit is the
-// regression for the .3.4 half folded into coherence-f6cn.3.3: work the
-// user had staged before the upgrade must NOT be swept into the upgrade
-// commit, and must remain staged afterward.
+// TestRunWorkspaceUpgrade_PreStagedChangesStayOutOfCommit: work the user
+// had staged before the upgrade must NOT be swept into the upgrade commit,
+// and must remain staged afterward.
 func TestRunWorkspaceUpgrade_PreStagedChangesStayOutOfCommit(t *testing.T) {
 	if _, err := exec.LookPath("git"); err != nil {
 		t.Skip("git not available on PATH; skipping integration test")

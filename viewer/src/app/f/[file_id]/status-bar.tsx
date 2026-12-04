@@ -13,15 +13,14 @@ import styles from "@/components/lean-ui/workbench-status-bar.module.css";
 // CE file page status bar — the thin IDE-style strip pinned to the bottom
 // edge of the workbench. Server Component; no client state.
 //
-// WHY a status bar — not the chrome <Footer/>.
+// WHY a status bar — not a page footer.
 //
-// The file route's workbench wrapper (axiom/web/src/app/(app)/(public)/f/
-// [file_id]/page.tsx — `fixed inset-x-0 bottom-0 top-[var(--ce-nav-height)]
-// overflow-hidden`) covers the chrome <Footer/> from below. The canonical
-// reader-focused IDE answer (VS Code Web `src/vs/workbench/browser/parts/
-// statusbar/statusbarPart.ts`, vscode.dev, github.dev, Sourcegraph's webapp)
-// is to drop the marketing footer on code routes and surface a thin status
-// bar inside the workbench instead. This component is that strip: file-id
+// The file route's workbench wrapper (`page.tsx` — `fixed inset-x-0 bottom-0
+// top-[var(--ce-nav-height)] overflow-hidden`) fills the viewport below the
+// nav, so there is no page footer to scroll to. The canonical
+// reader-focused IDE answer (VS Code Web's statusbar part, vscode.dev,
+// github.dev, Sourcegraph's webapp) is a thin status bar inside the
+// workbench. This component is that strip: file-id
 // chip + publisher attribution + decl count on the left, theme toggle +
 // palette + shortcuts help + copyright + legal links on the right. The
 // profile route uses the same shape via `ProfileStatusBar`; both routes
@@ -34,11 +33,6 @@ import styles from "@/components/lean-ui/workbench-status-bar.module.css";
 // (`flex: 1 1 auto`) and the status bar sits at `flex: 0 0 auto` underneath
 // — so the file body still scrolls inside its pane and the status bar reads
 // as a fixed bottom edge.
-//
-// The chrome <Footer/> is still rendered by `(app)/layout.tsx`; the
-// workbench wrapper covers it visually on workbench-shaped routes (file
-// viewer + profile) via fixed positioning. Non-workbench routes (home,
-// search, account, etc.) keep the marketing footer in view.
 
 export interface StatusBarProps {
   /** This file's `<base50>` id. */
@@ -105,21 +99,16 @@ export function StatusBar({ fileId, publisher, declCount }: StatusBarProps) {
        * defense and is what every reader-focused IDE site does (vscode.dev,
        * github.dev's hamburger Legal, Sourcegraph's chrome-light footer,
        * docs.rs' thin footer). VS Code Web's status bar carries the
-       * equivalent — it's the canonical IDE-style answer.
-       *
-       * The "/ to search" affordance that lived here briefly was removed —
-       * the key wasn't actually wired (it was a stub for the future command
-       * palette). Will return as a working chip when the cmdk palette lands. */}
+       * equivalent — it's the canonical IDE-style answer. */}
       {/* Legal links read from `LEGAL_LINKS_LIST` (footer-legal-links.ts)
-       * — same source of truth the marketing footer uses, so the URLs and
+       * — the list every workbench status bar renders, so the URLs and
        * labels cannot drift. Both are absolute coherencelabs.net URLs (the
        * legal pages live on the marketing site, not axiomreason.com);
        * rendered as plain anchors with external-link rel for the new-tab
        * case. */}
       <div className={styles.right}>
-        {/* Theme toggle — same three-state (system / dark / light) cycle the
-         * marketing footer carries. The workbench layout covers the chrome
-         * <Footer/> on this route, so without surfacing the toggle here the
+        {/* Theme toggle — three-state (system / dark / light) cycle. The site
+         * nav has no theme control, so without surfacing the toggle here the
          * visitor has no way to change theme while on the file page. Lives
          * leftmost in the right block; the shortcuts-help affordance and the
          * legal links follow. */}

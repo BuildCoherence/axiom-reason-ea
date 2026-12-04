@@ -9,7 +9,7 @@ import styles from "@/components/lean-ui/workbench-status-bar.module.css";
 
 // Status-bar affordance that opens the same keyboard-shortcuts help dialog
 // the `?` hotkey opens (see `ShortcutsHelp` in
-// `axiom/web/src/components/lean-ui/shortcuts-help.tsx`). The dialog has no
+// `src/components/lean-ui/shortcuts-help.tsx`). The dialog has no
 // discoverable surface from the file body's keyboard layer alone — visitors
 // who don't know about `?` would never see the shortcut list — so the
 // status bar surfaces a visible icon button as the discovery affordance.

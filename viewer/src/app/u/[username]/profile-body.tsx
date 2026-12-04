@@ -188,15 +188,11 @@ export interface HeldProposition {
 /**
  * One graph-slice datum — the wire's `held_propositions.graph_slice[]` element.
  * The graph is fed from this top-1000-by-engagement slice, INDEPENDENT of the
- * paginated list. This is now a FULL held-proposition row (the SAME field set
- * as `HeldProposition`), not the old minimal `{ proposition_id, supports,
- * over_determined }` node+edge datum: it also carries `representative`, `p`,
- * `adopters`, `rejecters`, `has_theorem_page`, and `created_at`. The widening
- * exists for ROW-REVEAL — the held list's first page is only 50 rows
- * (`heldPageSize`), so a graph-node click can select a holding beyond that
- * page; the workbench passes the whole slice as `revealableHeldProps` so the
- * clicked row renders (label, counts, links) without waiting on a cursor fetch.
- * NOT a frozen contract — it was just widened; treat this as the current shape.
+ * held list. It is a FULL held-proposition row (the SAME field set as
+ * `HeldProposition`): beyond the node+edge fields it carries `representative`,
+ * `p`, `adopters`, `rejecters`, `has_theorem_page`, and `created_at`, so the
+ * workbench can pass the whole slice as `revealableHeldProps` and a clicked
+ * graph node's row renders (label, counts, links) from it.
  */
 export interface GraphSliceItem {
   proposition_id: string;
@@ -553,9 +549,9 @@ export function ProfileBody({ data }: ProfileBodyProps) {
   // NOT the list. The slider max is the graph_slice cardinality. The default is
   // a flat Math.min(1000, …) — the ENTIRE wire slice — INTENTIONALLY (owner
   // confirmed), not the old breakpoint-scoped count (desktop 120 / mobile 40):
-  // it matches the raised graph_slice wire cap (graphSliceN = 1000,
-  // profile_query.go), and because structural-projection rows are filtered out
-  // client-side (sliceForGraphCount), a smaller default could leave the graph
+  // it matches the graph_slice wire cap of 1000, and because
+  // structural-projection rows are filtered out client-side
+  // (sliceForGraphCount), a smaller default could leave the graph
   // projection-starved — a low slice consumed by rows the legend then
   // classifies out. `graphSlice` is SSR prop data and never changes after
   // mount, so this initializer is the final value (no pin-once effect needed).

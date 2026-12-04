@@ -91,11 +91,12 @@ func removeGemini(_ Agent, ws string, _ []Skill, dryRun bool) (RemoveResult, err
 
 // --- helpers --------------------------------------------------------------
 
-// removeSkillDirs deletes the per-skill directory the verbatim SKILL.md emitters
-// (Claude, Codex) write for each canonical skill. The directory comes from the
-// same registry layout the emitter uses (a.skillDirRel), so the two stay in
-// lockstep. The directory name is the authoritative skill identity, so this
-// removes only axm-generated skills and leaves any hand-added sibling.
+// removeSkillDirs deletes the per-skill directory the verbatim SKILL.md
+// emitters (Claude, Codex, Cursor, Copilot) write for each canonical skill.
+// The directory comes from the same registry layout the emitter uses
+// (a.skillDirRel), so the two stay in lockstep. The directory name is the
+// authoritative skill identity, so this removes only axm-generated skills
+// and leaves any hand-added sibling.
 func removeSkillDirs(a Agent, ws string, skills []Skill, dryRun bool, res *RemoveResult) error {
 	for _, s := range skills {
 		rel := a.skillDirRel(s.Name)

@@ -56,7 +56,7 @@ import (
 )
 
 // axiomPurple is the canonical brand purple (#655af5). Defined once here so
-// the CLI matches axiom/web (globals.css) and coherencelabs-dot-net.
+// the CLI matches the viewer (viewer/src/app/globals.css).
 var axiomPurple = color.RGB(101, 90, 245)
 
 // frameInterval is the per-frame delay of the braille spinner. 80ms reads as a

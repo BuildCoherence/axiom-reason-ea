@@ -1,6 +1,6 @@
 // Client-side search over the Published Corpus `search-index.json`. Matching,
 // filtering, sorting and paging follow `axm search` / `axm query`
-// (axiom/cli/cmd/search.go, query.go) so the archive and the CLI agree.
+// (cmd/search.go, cmd/query.go) so the archive and the CLI agree.
 
 /** The same-origin path the archive build copies `search-index.json` to. */
 export const SEARCH_INDEX_PATH = "/search-index.json";
