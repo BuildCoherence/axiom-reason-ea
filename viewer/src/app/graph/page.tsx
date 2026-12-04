@@ -27,8 +27,8 @@ export default function GraphPage() {
   const index = loadCorpusIndex();
   const manifest = loadGraphManifest(index);
 
-  // The workbench wrapper covers the marketing footer, which is why
-  // `GraphStatusBar` carries the affordances it would otherwise hold.
+  // The workbench wrapper fills the viewport below the nav, which is why
+  // `GraphStatusBar` carries the page-level affordances.
   return (
     <div
       data-workbench="true"

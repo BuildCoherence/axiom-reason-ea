@@ -192,15 +192,15 @@
   --color-ring: var(--ring);
 
   /* Fonts — CSS variables are declared by next/font/local in
-   * axiom/web/src/app/fonts.ts. Fallbacks follow conventional system stacks
-   * (per § Fonts). Brand falls through to sans. */
+   * src/app/fonts.ts. Fallbacks follow conventional system stacks. Brand
+   * falls through to sans. */
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-julia-mono), ui-monospace, monospace;
   /* Serif — PT Serif, the DEFAULT serif: what any surface gets unless it opts
-   * in below. See axiom-web-theme-foundation.md § Fonts. */
+   * in below. */
   --font-serif: var(--font-pt-serif), Georgia, serif;
-  /* Brand serif — Libre Baskerville, OPT-IN via `font-brand-serif`, landing
-   * page only. It is declared with `size-adjust: 87.1%` (see fonts.ts) so it
+  /* Brand serif — Libre Baskerville, OPT-IN via `font-brand-serif`. It is
+   * declared with `size-adjust: 87.1%` (see fonts.ts) so it
    * occupies the same space as PT Serif at the same `font-size`; without that
    * it sets ~15% wider and reflows any surface it reaches. Kept in its own slot
    * so it cannot reach one that has not been designed for it. Distinct from
@@ -319,21 +319,14 @@ a {
 
 /* ---------------------------------------------------------------------------
  * 7. Reduced-motion: force [data-motion] elements to visible end-state.
- *    Framer Motion components on the landing page (src/components/landing/
- *    animated-section.tsx) use a
- *    `whileInView` gate that starts elements at opacity:0 + translateY and
- *    transitions to opacity:1 + translateY:0 when they enter the viewport.
- *    For users who prefer reduced motion, that gate is the wrong default:
- *    they'd never see entrance animations anyway, and any client whose
- *    IntersectionObserver doesn't fire (older browsers, edge cases) would
- *    see sections below the fold at opacity:0 indefinitely — failing
- *    WCAG 2.3.3 and creating a "blank below fold" experience.
- *
- *    This rule mirrors the test fixture at test/shared/suppress-animations.mjs:
- *    when `prefers-reduced-motion: reduce` is set, any element marked
- *    `data-motion` (the convention every motion element on the landing page
- *    carries) snaps to its visible end-state. CSS `!important` wins over
- *    Framer Motion's inline `style="opacity: 0; transform: translateY(…)"`.
+ *    An entrance animation that starts an element at opacity:0 + translateY
+ *    and reveals it on scroll is the wrong default for users who prefer
+ *    reduced motion, and a client whose IntersectionObserver never fires
+ *    would leave it at opacity:0 indefinitely — failing WCAG 2.3.3. When
+ *    `prefers-reduced-motion: reduce` is set, any element marked
+ *    `data-motion` snaps to its visible end-state; `!important` wins over an
+ *    animation library's inline `style`. No viewer element carries
+ *    `data-motion` today.
  * ------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   [data-motion] {
@@ -409,17 +402,16 @@ a {
  * Focus mode chrome hiding — the file viewer's `f` hotkey (see
  * components/lean-ui/use-focus-mode.ts + ce-file-body.tsx's hotkey
  * binding) stamps `data-focus-mode="true"` on `<html>` when the visitor
- * opts into focus mode. We hide the global nav and the marketing footer
+ * opts into focus mode. We hide the global nav
  * via the attribute selector below so the workbench becomes the only
  * visible page chrome, with normal browser behaviour preserved (tabs /
  * address bar stay; no ESC-to-exit modality).
  *
- * The nav selector matches by `aria-label="Global"` (set in components/
- * global-nav/global-nav.tsx); the footer selector is plain `footer` since
- * the chrome's `<Footer/>` is the only `<footer>` in the (app) layout
- * tree. The `[data-workbench="true"]` rule lifts the file route's
- * workbench wrapper above the nav-height offset so the body fills the
- * full viewport.
+ * The nav selector matches by `aria-label="Global"`, which SiteNav does not
+ * carry (it labels its nav "Site"), and the viewer renders no `<footer>`, so
+ * neither hiding selector matches today. The `[data-workbench="true"]` rule
+ * lifts the file route's workbench wrapper above the nav-height offset so
+ * the body fills the full viewport.
  *
  * SCOPED TO WORKBENCH ROUTES via `:has([data-workbench="true"])`. The
  * `data-focus-mode` attribute lives on `<html>` and persists across
@@ -446,7 +438,7 @@ a {
 }
 
 /* Lift the 920 px reading-column cap on the source body when focus mode is
- * active. The reading column lives in `axiom/web/src/components/lean-ui/
+ * active. The reading column lives in `src/components/lean-ui/
  * ce-file-body.module.css` (`.mainColumn { max-width: 920px }`) and exists
  * so prose-style reading on a wide monitor isn't an eyeball-tennis match;
  * but in focus mode the visitor explicitly asked for the code to fill the

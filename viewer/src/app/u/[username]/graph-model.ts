@@ -30,11 +30,7 @@ import type {
 export type { GraphSliceItem };
 
 // List ordering is FIXED (no user control): axioms in author order, held
-// propositions by ENGAGEMENT (adopters + rejecters). `Ordering` survives only as
-// the held-pagination fetch key — "popularity" is the backend's DEFAULT order,
-// which now ranks by engagement (profile_query.go); "authored" is a vestigial
-// fallback the held fetch never sends.
-export type Ordering = "authored" | "popularity";
+// propositions by ENGAGEMENT (adopters + rejecters).
 
 // ---- Wire-shape text extraction --------------------------------------------
 //
@@ -115,18 +111,15 @@ export const isOverDetermined = (t: HeldProposition): boolean =>
 // ---- Graph slice (the GRAPH's own ranked feed, NOT the list page) ----------
 //
 // The graph is fed from `held_propositions.graph_slice` (top-1000 by engagement,
-// INDEPENDENT of the paginated list). A graph-slice item is now a FULL held-
-// proposition row, not the old minimal node+edge datum: alongside the topology
-// the graph needs (`proposition_id`, `representative`, `supports[]`,
-// `axiom_premise`, `over_determined`) it also carries `p`, `adopters`,
-// `rejecters`, `has_theorem_page`, and `created_at`. The extra fields exist for
-// ROW-REVEAL — a graph-node click can select a holding beyond the held list's
-// first 50-row page, so the whole slice is passed as `revealableHeldProps` to
-// reveal that row (label, counts, links) without a cursor fetch. Node labels
-// come from the leaf of the representative name (Proof Nodes) or of
-// `proposition_id` (proposition nodes) — the same derivation the lean-row
-// `theorem <name>` uses (lean-rows.tsx). This was widened from the old minimal
-// datum — it is NOT a frozen contract.
+// INDEPENDENT of the held list). A graph-slice item is a FULL held-proposition
+// row: alongside the topology the graph needs (`proposition_id`,
+// `representative`, `supports[]`, `axiom_premise`, `over_determined`) it also
+// carries `p`, `adopters`, `rejecters`, `has_theorem_page`, and `created_at`,
+// so the whole slice is passed as `revealableHeldProps` to render a clicked
+// node's row (label, counts, links). Node labels come from the leaf of the
+// representative name (Proof Nodes) or of `proposition_id` (proposition
+// nodes) — the same derivation the lean-row `theorem <name>` uses
+// (lean-rows.tsx).
 
 /** Leaf segment of a dotted/qualified id — the display name for a graph node
  *  whose proposition carries no phrasing in the slice (mirrors lean-rows.tsx). */
@@ -174,7 +167,7 @@ function supportPremises(
 }
 
 /** The scoped slice of graph-slice items the slider exposes (D7): the first
- *  `count` of the already-ranked (top-N-by-adopters) graph slice. The backend
+ *  `count` of the already-ranked (top-N-by-engagement) graph slice. The backend
  *  ranks the slice; the slider scopes WITHIN it (it never re-ranks). */
 export function sliceForCount(
   graphSlice: readonly GraphSliceItem[],
@@ -222,7 +215,7 @@ export function sliceForGraphCount(
 export interface GraphNode {
   id: string;
   /**
-   * D29 adaptive-tripartite: `axiom` (id = def_id), `theorem` (a declaration-faced
+   * D29 adaptive-tripartite: `axiom` (id = def_id), `proof` (a declaration-faced
    * proof node; id = the representative's def_id; opens `?def=`), `proposition`
    * (a neutral over-determined-holding node; id = proposition_id; opens `?prop=`),
    * or `projection` (a virtual user-axiom field node; opens `?prop=propositionId`).
@@ -249,7 +242,7 @@ export interface GraphNode {
 
 export interface GraphEdge {
   id: string;
-  /** the SOURCE — a theorem (declaration-faced) node (D29). */
+  /** the SOURCE — a proof (declaration-faced) node (D29). */
   source: string;
   /** the TARGET — an axiom node, or (over-determined only) the holding's
    *  proposition node. */

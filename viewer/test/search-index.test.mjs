@@ -1,6 +1,6 @@
 // The viewer's search over `search-index.json` must return what `axm search`
 // and `axm query` return. These cases and the index are the CLI's own
-// (axiom/cli/cmd/search_test.go `searchFixture`, query_test.go).
+// (cmd/search_test.go `searchFixture`, cmd/query_test.go).
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 

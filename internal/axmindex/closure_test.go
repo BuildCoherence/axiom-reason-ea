@@ -478,7 +478,7 @@ func TestTransitiveClosure_PropagatesNonExistErrors(t *testing.T) {
 }
 
 // TestTransitiveClosure_SkipsMissingWorkspaceFile pins the silent-skip
-// half of the `os.Stat` discrimination contract (closure.go:142-147):
+// half of TransitiveClosure's `os.Stat` discrimination contract:
 // when an `import Workspace.<X>` line resolves to a workspace path that
 // does not exist on disk, the dep is silently skipped (`os.IsNotExist`
 // branch). This complements TestTransitiveClosure_PropagatesNonExistErrors

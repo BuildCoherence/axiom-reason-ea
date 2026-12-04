@@ -44,13 +44,11 @@ import (
 //     line and block comments" test.
 //
 // Bytes outside comments are preserved verbatim, and string literals are
-// lexed so a comment opener inside a `"..."` string stays data. This
-// reverses design §"Open questions" #1's original conservative posture,
-// which mis-assessed the harm direction: not lexing strings cannot cause
-// two distinct files to hash apart, only to hash the SAME when they
-// differ — and an unbalanced `/-` inside a string would open a block
-// comment that swallowed the rest of the file, so every later edit
-// hashed identically and was silently never published (coherence-f6cn.3.2).
+// lexed so a comment opener inside a `"..."` string stays data. Not
+// lexing strings cannot make two distinct files hash apart, only hash the
+// SAME when they differ — and an unbalanced `/-` inside a string would
+// open a block comment that swallowed the rest of the file, so every
+// later edit would hash identically and never be published.
 // Only `"` opens a string here: Lean uses `'` in ordinary identifiers
 // (`x'`), so treating it as a char-literal delimiter would be unsafe.
 //

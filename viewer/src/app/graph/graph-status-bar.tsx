@@ -20,8 +20,8 @@ export function GraphStatusBar({ frozenAt }: { frozenAt: string }) {
       </div>
 
       <div className={styles.right}>
-        {/* The workbench covers the marketing footer, so the affordances it
-            would otherwise carry live here. */}
+        {/* The workbench fills the viewport, so page-level affordances live
+            here. */}
         <ThemeToggle />
         <FocusModeButton />
 

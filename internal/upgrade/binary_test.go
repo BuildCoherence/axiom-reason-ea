@@ -459,9 +459,9 @@ func TestRunBinaryUpgrade_EmptyTargetVersion(t *testing.T) {
 	}
 }
 
-// TestExtractTarGz_RejectsOversized is the regression for
-// coherence-f6cn.3.5: an entry larger than the read cap must be rejected,
-// not silently truncated. An entry of exactly the cap still extracts.
+// TestExtractTarGz_RejectsOversized: an entry larger than the read cap
+// must be rejected, not silently truncated. An entry of exactly the cap
+// still extracts.
 func TestExtractTarGz_RejectsOversized(t *testing.T) {
 	atLimit := strings.Repeat("x", maxExtractedExecutableBytes)
 	over := makeTarGz(t, map[string]string{"axm": atLimit + "x"})
@@ -479,7 +479,7 @@ func TestExtractTarGz_RejectsOversized(t *testing.T) {
 }
 
 // TestExtractZip_RejectsOversized mirrors the tar.gz over-limit guard for
-// the zip path (coherence-f6cn.3.5).
+// the zip path.
 func TestExtractZip_RejectsOversized(t *testing.T) {
 	atLimit := strings.Repeat("x", maxExtractedExecutableBytes)
 	over := makeZip(t, map[string]string{"axm.exe": atLimit + "x"})

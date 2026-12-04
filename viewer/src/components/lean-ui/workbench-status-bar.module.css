@@ -1,9 +1,8 @@
 /* Workbench status bar — the IDE-style strip pinned to the bottom edge of
- * any workbench-shaped route (file viewer, profile, future surfaces). Replaces
- * the marketing footer on these routes (the workbench wrapper visually covers
- * the chrome <Footer/> from below — VS Code Web / vscode.dev / github.dev /
- * Sourcegraph drop the marketing footer on code routes and surface a thin
- * status bar inside the workbench instead). The CSS module is shared; each
+ * any workbench-shaped route (file viewer, profile, theorem, graph). The
+ * workbench wrapper fills the viewport, so page-level chrome lives here — as
+ * VS Code Web / vscode.dev / github.dev / Sourcegraph surface a thin status
+ * bar inside the workbench on code routes. The CSS module is shared; each
  * route owns its own `.tsx` that renders route-appropriate left content
  * (file id + publisher + decl count on file; profile username + axiom +
  * theorem counts on profile) and the same right-side chrome.
@@ -83,7 +82,7 @@
  * declared via `.shortcutsButton` (1.25rem) so both icon buttons
  * read as uniform-sized status-bar affordances. shadcn stamps
  * `data-slot="button"` on every Button — see
- * `axiom/web/src/components/ui/button.tsx`. */
+ * `src/components/ui/button.tsx`. */
 .statusBar [data-slot="button"] {
   height: 1.5rem;
   width: 1.5rem;
@@ -223,11 +222,8 @@
  *
  * Hidden on mobile: the right block already carries Theme / Search /
  * Fullscreen / Shortcuts affordances, and the legal text + © year would
- * push the row onto a second line at narrow widths. The marketing footer
- * still carries reachable Terms / Privacy on every other route, and a
- * deep-linked file viewer is one tap from `/` (the brand link in the nav)
- * where the footer is reachable — DMCA / "innocent infringer" reach
- * survives without the per-row text on the file route. */
+ * push the row onto a second line at narrow widths. The viewer has no page
+ * footer, so below 768px no route shows the Terms / Privacy links. */
 .copyright {
   color: var(--base04);
   white-space: nowrap;
@@ -440,20 +436,19 @@
   height: auto;
 }
 
-/* Mobile: the view toggle STAYS visible (the page-view choice still applies to
- * the stacked layout) — instead, the theorem name + premise-count chips on the
- * left are suppressed (`.statusLeftMobileHide` below) to make room. The toggle
- * buttons get a touch-friendlier height here. */
-/* Tablet + mobile (< lg / 1024px): suppress the theorem name + premise-count
- * chips so the footer stays a single row. At iPad widths (~810px) the chips +
- * view toggle + copyright/legal links don't all fit and the toggle would wrap;
- * the chips return at lg where the full IDE-style status row has room. */
+/* Tablet + mobile (< lg / 1024px): the view toggle STAYS visible (the
+ * page-view choice still applies to the stacked layout) — instead, the theorem
+ * name + premise-count chips are suppressed so the status bar stays a single
+ * row. At iPad widths (~810px) the chips + view toggle + copyright/legal links
+ * don't all fit and the toggle would wrap; the chips return at lg where the
+ * full IDE-style status row has room. */
 @media (max-width: 1023px) {
   .statusLeftMobileHide {
     display: none;
   }
 }
 
+/* Mobile: the toggle buttons get a touch-friendlier height. */
 @media (max-width: 767px) {
   .viewToggleSlot [data-slot="button"] {
     height: 1.875rem;

@@ -43,14 +43,11 @@ import { safeLayoutStorage } from "@/components/ui/resizable-storage";
 // https://github.com/bvaughn/react-resizable-panels/issues/469 `PanelGroup`
 // sets `overflow: hidden` inline on its root, defeating sticky descendants).
 //
-// The workbench wrapper covers the marketing footer on both host routes
-// — a deliberate IDE-layout tradeoff. The design doc's "Side panel as a
-// docked IDE-style pane" decision already commits to uniform behaviour
-// across host pages, so this is an intended consequence of that decision
+// The workbench wrapper fills the viewport below the nav on every host
+// route — a deliberate IDE-layout tradeoff, uniform across host pages
 // rather than a profile-specific shape. The wrapper lives on `page.tsx`
-// (not a route-segment layout) so `not-found.tsx` / `error.tsx` siblings
-// escape it and the 404 / error branches still render with the marketing
-// footer visible.
+// (not a route-segment layout) so `not-found.tsx` escapes it and the 404
+// branch renders as an ordinary page.
 //
 // CHROME — viewport-adaptive, owned here rather than in the host page.
 //
@@ -239,11 +236,10 @@ export function LeanUIShell({
   // `defaultLayout` values are 0..100 percentages (see
   // `GroupImperativeHandle.setLayout` jsdoc), and the lib accepts
   // string percentages on `defaultSize` (e.g. "30%" — see the lib's
-  // `parseSize`-equivalent at `react-resizable-panels.js:24`). We
-  // require a *strict* positive-finite-percentage shape (not just
-  // `!== undefined`) so a future migration that writes a degenerate
-  // `0` or `100` doesn't push the lib to its `minSize` clamp on
-  // every open — the lib would still clamp safely, but the visitor's
+  // size parser). We require a *strict* positive-finite-percentage
+  // shape (not just `!== undefined`) so a future migration that writes
+  // a degenerate `0` or `100` doesn't push the lib to its `minSize`
+  // clamp on every open — the lib would still clamp safely, but the visitor's
   // explicit-23.669% preference shouldn't quietly collapse to 20rem
   // because of a storage corruption.
   //

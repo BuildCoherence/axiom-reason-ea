@@ -37,8 +37,8 @@ import * as React from "react";
 // bare custom-event channel.
 //
 // Why not the Fullscreen API. Focus mode is a SUBTLER affordance than
-// browser fullscreen: it hides our own global nav + marketing footer and
-// lets the workbench fill the tab, but the browser's tabs / address bar
+// browser fullscreen: it hides our own global nav and lets the workbench
+// fill the tab, but the browser's tabs / address bar
 // stay visible and ESC does not need to be pressed to exit. Closer to
 // GitHub's "expand to full width" or rustdoc's reader mode than to
 // document.documentElement.requestFullscreen(). The fullscreen API was

@@ -1,4 +1,4 @@
-// `search-index.json` rows (axiom/scripts/corpus-export README § Index schemas).
+// `search-index.json` rows, as the corpus export writes them.
 export interface ConstantRow {
   def_id: string;
   name: string;

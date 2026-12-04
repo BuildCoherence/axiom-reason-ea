@@ -43,7 +43,7 @@ type Request struct {
 // before calling Invoke).
 //
 // Forward-mode callers populate WorkspaceImportMap. Reverse-mode
-// callers (fork.go, landing in step 6) populate ReverseImportMap
+// callers (`axm fork`, `axm pull`) populate ReverseImportMap
 // instead. Both maps are `omitempty` so the wire payload only
 // carries the field that matters for the active mode.
 type File struct {

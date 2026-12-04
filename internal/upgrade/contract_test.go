@@ -9,13 +9,12 @@ import (
 )
 
 // TestArchiveProjectName_MatchesGoReleaserConfig pins archiveProjectName
-// to `project_name:` in axiom/cli/.goreleaser.yaml. archiveProjectName is
+// to `project_name:` in .goreleaser.yaml. archiveProjectName is
 // the prefix of the published archive URL the upgrade phase fetches;
 // GoReleaser's `archives.name_template` derives the bucket-side filename
 // from `ProjectName`. A silent drift between the Go constant and the
-// goreleaser config reproduces the #656 bug class (URL-shape mismatch
-// surfacing as a 404). The installer module has an equivalent test
-// against the same yaml.
+// goreleaser config surfaces as a 404 on the archive URL. The installer
+// module has an equivalent test against the same yaml.
 func TestArchiveProjectName_MatchesGoReleaserConfig(t *testing.T) {
 	path := filepath.Join("..", "..", ".goreleaser.yaml")
 	b, err := os.ReadFile(path)

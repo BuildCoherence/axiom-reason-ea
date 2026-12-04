@@ -18,15 +18,10 @@ export const dmSans = localFont({
   display: "optional",
 });
 
-// JuliaMono — variable font, subsetted at deployment-image build time by
-// `axiom/web/scripts/subset-julia-mono.sh` to a Lean-relevant character set
-// (Basic Latin + Greek + math blocks; see `julia-mono-subset.txt`). Both
-// subsetted outputs are committed so contributors do not need `pyftsubset`
-// locally: `julia-mono-subset.woff2` is what this declaration serves to
-// browsers, and `julia-mono-subset.woff` exists because Satori (the OG-image
-// renderer) cannot read woff2 — the theorem and profile `opengraph-image.tsx`
-// routes load it off disk directly, so it is NOT unreferenced despite not
-// appearing in any localFont() call.
+// JuliaMono — variable font, subsetted to a Lean-relevant character set
+// (Basic Latin + Greek + math blocks). The subsetted
+// `julia-mono-subset.woff2` is committed so contributors do not need
+// `pyftsubset` locally.
 //
 // `preload: true`: any route surfacing inline `<code>` or math needs this on
 // first paint, and the subsetted file is small enough (~200 KB) that
@@ -79,12 +74,10 @@ export const ptSerif = localFont({
   preload: false,
 });
 
-// Libre Baskerville (OFL) — the BRAND serif, backing `--font-brand-serif`, used
-// by the landing page only (`src/components/landing/**`, 37 usages). PT Serif
-// remains the default every other surface gets, so a page that has not been
-// designed against this face cannot be restyled by it — the containment that
-// was missing when the redesign first repointed `--font-serif` itself and
-// silently reflowed `/pricing` and `/roadmap`.
+// Libre Baskerville (OFL) — the BRAND serif, backing `--font-brand-serif`. No
+// viewer surface opts into it today. PT Serif remains the default every
+// surface gets, so a page that has not been designed against this face cannot
+// be restyled by it.
 //
 // SIZE-ADJUST is the point of this declaration. Libre Baskerville was drawn for
 // screen body text with wider spacing than the metal Baskerville, so at an
@@ -98,21 +91,19 @@ export const ptSerif = localFont({
 // both; regular was optimised for, since that is where body copy lives.
 //
 // Done as ONE @font-face descriptor rather than by editing `text-*` classes
-// across the 11 landing components: a single number cannot drift per element,
+// per component: a single number cannot drift per element,
 // it holds for copy added later, and it leaves the type scale in the markup
 // meaning what it says. Retune this number — do not shrink individual classes —
 // if the face is ever swapped again.
 //
 // `preload: true` + `display: "optional"` are a PAIR, and the pairing is the
-// point. `optional` grants the face ~100ms and then never swaps, which is what
-// eliminated the hero's header-reflow CLS (issue #1131). But with
-// `preload: false` the face is only discovered after CSS parse and enters that
-// window with the clock already spent, so a cold first visit reliably fell back
-// — reproduced on the dev server, and reported in review as "the font isn't
-// applied". Preloading starts the fetch immediately so `optional` SUCCEEDS
-// rather than degrades; `optional` still guarantees no swap and no layout shift
-// when it loses. This is the landing page: overwhelmingly first-time, cold-cache
-// visitors, which is why the per-family preload is spent here.
+// point. `optional` grants the face ~100ms and then never swaps, so it causes
+// no layout shift. But with `preload: false` the face is only discovered after
+// CSS parse and enters that window with the clock already spent, so a cold
+// first visit reliably falls back. Preloading starts the fetch immediately so
+// `optional` SUCCEEDS rather than degrades; `optional` still guarantees no swap
+// and no layout shift when it loses. With no surface opted in, the preload
+// fetches a face no page renders.
 //
 // KNOWN LIMITATION: next/font computes `adjustFontFallback` from the font file's
 // own metrics and is unaware of the `size-adjust` above, so this face's
