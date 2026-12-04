@@ -83,6 +83,14 @@ jobs:
       - name: Test installers against local fixtures
         run: python3 -m unittest discover -s install -v
 
+  comment-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: BuildCoherence/comment-lint@6e3efd678808dd76e1cfc792c8ae85d337606f4b # v0.1.0
+
   release-config:
     runs-on: ubuntu-latest
     env:
